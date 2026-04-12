@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Results: {{ poll.question }} — CloudPoll{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>{{ poll.question }}</h1>
+    <p class="hint">{{ tally.total }} vote{{ 's' if tally.total != 1 else '' }} total</p>
+
+    <div class="results-container" id="results-container"
+         data-poll-id="{{ poll.poll_id }}"
+         data-options='{{ poll.options | tojson }}'
+         data-counts='{{ tally.counts | tojson }}'>
+
+        {% for i, option in enumerate(poll.options) %}
+        {% set count = tally.counts.get(i, 0) %}
+        {% set pct = ((count / tally.total * 100) | round(1)) if tally.total > 0 else 0 %}
+        <div class="result-row">
+            <div class="result-label">{{ option }}</div>
+            <div class="result-bar-wrap">
+                <div class="result-bar" style="width: {{ pct }}%"></div>
+            </div>
+            <div class="result-stat">{{ count }} ({{ pct }}%)</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if analytics and analytics.flagged_votes > 0 %}
+    <p class="hint flagged-note">{{ analytics.flagged_votes }} duplicate vote(s) were automatically removed.</p>
+    {% endif %}
+
+    <div class="actions">
+        <a href="/poll/{{ poll.poll_id }}" class="btn-secondary">Vote Again</a>
+        <a href="/" class="btn-primary">Create New Poll</a>
+    </div>
+</div>
+{% endblock %}

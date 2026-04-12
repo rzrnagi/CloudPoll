@@ -1,0 +1,18 @@
+{
+    "dev": {
+        "app_function": "app.app",
+        "aws_region": "us-east-1",
+        "profile_name": "default",
+        "project_name": "cloudpoll",
+        "runtime": "python3.9",
+        "s3_bucket": "cloudpoll-zappa-deployments",
+        "environment_variables": {
+            "DYNAMODB_POLLS_TABLE": "cloudpoll-polls",
+            "DYNAMODB_VOTES_TABLE": "cloudpoll-votes",
+            "S3_BUCKET": "cloudpoll-data",
+            "AWS_REGION": "us-east-1"
+        },
+        "timeout_seconds": 30,
+        "memory_size": 256
+    }
+}

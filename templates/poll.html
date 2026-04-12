@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ poll.question }} — CloudPoll{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>{{ poll.question }}</h1>
+    <p class="hint">{{ tally.total }} vote{{ 's' if tally.total != 1 else '' }} so far</p>
+
+    <form action="/poll/{{ poll.poll_id }}/vote" method="POST">
+        <div class="options-list">
+            {% for option in poll.options %}
+            <label class="option-label">
+                <input type="radio" name="option_index" value="{{ loop.index0 }}" required>
+                <span class="option-text">{{ option }}</span>
+            </label>
+            {% endfor %}
+        </div>
+        <button type="submit" class="btn-primary">Cast Vote</button>
+    </form>
+
+    <div class="share-section">
+        <p class="hint">Share this poll:</p>
+        <div class="share-url" id="share-url">{{ request.url }}</div>
+        <button class="btn-secondary" onclick="copyUrl()">Copy Link</button>
+    </div>
+</div>
+{% endblock %}

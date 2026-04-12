@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}CloudPoll — Create a Poll{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>Create a Poll</h1>
+    <p class="subtitle">Share it. Vote. See results live.</p>
+
+    {% if error %}
+    <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <form action="/poll" method="POST" id="poll-form">
+        <div class="form-group">
+            <label for="question">Your Question</label>
+            <input type="text" id="question" name="question" placeholder="e.g. What's the best pizza topping?" required maxlength="200">
+        </div>
+
+        <div class="form-group">
+            <label>Options <span class="hint">(min 2, max 8)</span></label>
+            <div id="options-container">
+                <input type="text" name="options" placeholder="Option 1" required maxlength="100">
+                <input type="text" name="options" placeholder="Option 2" required maxlength="100">
+            </div>
+            <button type="button" id="add-option" class="btn-secondary">+ Add Option</button>
+        </div>
+
+        <button type="submit" class="btn-primary">Create Poll</button>
+    </form>
+</div>
+{% endblock %}
