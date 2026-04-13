@@ -14,6 +14,13 @@ DIST = os.path.join(os.path.dirname(__file__), "..", "static", "dist")
 @app.route("/<path:path>")
 def spa(path: str):
     """Serve static assets from the Vite build, fall back to index.html."""
+    index = os.path.join(DIST, "index.html")
+    if not os.path.isfile(index):
+        return (
+            "<h2>Frontend not built</h2>"
+            "<p>Run <code>cd frontend && npm install && npm run build</code></p>"
+            "<p>Or open <strong>http://localhost:5173</strong> (Vite dev server) instead.</p>"
+        ), 200
     target = os.path.join(DIST, path)
     if path and os.path.isfile(target):
         return send_from_directory(DIST, path)

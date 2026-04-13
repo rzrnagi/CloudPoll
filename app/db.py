@@ -37,7 +37,7 @@ def create_tables_if_not_exist():
     """Run once locally to provision DynamoDB tables."""
     client = boto3.client("dynamodb", region_name=AWS_REGION)
 
-    existing = [t["TableName"] for t in client.list_tables()["TableNames"]]
+    existing = client.list_tables()["TableNames"]
 
     if POLLS_TABLE not in existing:
         client.create_table(
@@ -46,6 +46,7 @@ def create_tables_if_not_exist():
             AttributeDefinitions=[{"AttributeName": "poll_id", "AttributeType": "S"}],
             BillingMode="PAY_PER_REQUEST",
         )
+        client.get_waiter("table_exists").wait(TableName=POLLS_TABLE)
         # Enable TTL for auto-expiry
         client.update_time_to_live(
             TableName=POLLS_TABLE,
